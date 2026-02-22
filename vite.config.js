@@ -1,81 +1,44 @@
-// import { defineConfig } from 'vite'
-// import path from 'path'
-
-// export default defineConfig({
-//   root: 'src',
-
-//   css: {
-//     devSourcemap: true,
-//     preprocessorOptions: {
-//       scss: {
-//         additionalData: `@use "sass:math";`
-//       }
-//     }
-//   },
-
-//   build: {
-//     outDir: '../dist',
-//     emptyOutDir: true,
-//     manifest: true,
-//     rollupOptions: {
-//       input: {
-//         main: path.resolve(__dirname, 'src/js/main.js'),
-//         style: path.resolve(__dirname, 'src/scss/style.scss')
-//       }
-//     }
-//   },
-
-//   server: {
-//     host: 'localhost',
-//     port: 5173,
-//     strictPort: true,
-//     cors: true,
-//     origin: 'http://kerigma.test'
-//   }
-// })
-
-import { defineConfig } from 'vite'
-import path from 'path'
+import { defineConfig } from 'vite';
+import path from 'path';
 
 export default defineConfig({
-  root: 'src',
-  base: './', // 👈 IMPORTANTE para WordPress
+  root: '.', // El root es el theme kerigma
+  base: process.env.NODE_ENV === 'production'
+    ? '/wp-content/themes/kerigma/dist/'
+    : '/', // MUY IMPORTANTE para dev
 
-  resolve: {
-    alias: {
-      '@scss': path.resolve(__dirname, 'src/scss'),
-    }
-  },
-
-  css: {
-    devSourcemap: true,
-    preprocessorOptions: {
-      scss: {
-        additionalData: `
-        @use "sass:math";
-      `
-      }
-    }
+  server: {
+    origin: 'http://localhost:5173',
+    cors: true,
   },
 
   build: {
-    outDir: '../dist',
-    emptyOutDir: true,
     manifest: true,
+    outDir: 'dist',
+    emptyOutDir: true,
+    sourcemap: true,
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, 'src/js/main.js'),
-        style: path.resolve(__dirname, 'src/scss/style.scss')
-      }
-    }
+      },
+      output: {
+        entryFileNames: '[hash].js',
+        chunkFileNames: '[hash].js',
+        assetFileNames: '[hash].[ext]',
+      },
+    },
   },
 
-  server: {
-    host: 'localhost',
-    port: 5173,
-    strictPort: true,
-    cors: true,
-    origin: 'http://kerigma.test',
-  },
-
-})
+  plugins: [
+    {
+      name: 'php',
+      handleHotUpdate({ file, server }) {
+        if (file.endsWith('.php')) {
+          server.ws.send({
+            type: 'full-reload',
+          });
+        }
+      },
+    },
+  ],
+});

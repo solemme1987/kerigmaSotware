@@ -1,96 +1,95 @@
 <?php
-// add_action('wp_enqueue_scripts', function () {
-
-//   wp_enqueue_script(
-//     'vite-client',
-//     'http://localhost:5173/@vite/client',
-//     [],
-//     null,
-//     false
-//   );
-
-//   wp_enqueue_script(
-//     'kerigma-main',
-//     'http://localhost:5173/js/main.js',
-//     [],
-//     null,
-//     true
-//   );
-// });
-
-// add_filter('script_loader_tag', function ($tag, $handle) {
-//   if (in_array($handle, ['vite-client', 'kerigma-main'])) {
-//     return str_replace('<script ', '<script type="module" ', $tag);
-//   }
-//   return $tag;
-// }, 10, 2);
 
 
+function kerigma_enqueue_vite_assets()
+{
+  $vite_dev_server = 'http://localhost:5173';
+  $manifest_path = get_template_directory() . '/dist/.vite/manifest.json';
 
+  // Detectar si Vite está corriendo (DEV)
+  $is_dev = false;
+  $response = @file_get_contents($vite_dev_server . '/@vite/client');
 
-add_action('wp_enqueue_scripts', function () {
-
-  $theme_path = get_stylesheet_directory();
-  $theme_uri  = get_stylesheet_directory_uri();
-  $manifest_path = $theme_path . '/dist/manifest.json';
-
-  // 🔵 PRODUCCIÓN
-  if (file_exists($manifest_path)) {
-
-    $manifest = json_decode(file_get_contents($manifest_path), true);
-
-    // 🎨 CSS (style.scss)
-    if (isset($manifest['src/scss/style.scss']['file'])) {
-      wp_enqueue_style(
-        'kerigma-style',
-        $theme_uri . '/dist/' . $manifest['src/scss/style.scss']['file'],
-        [],
-        null
-      );
-    }
-
-    // ⚡ JS (main.js)
-    if (isset($manifest['src/js/main.js']['file'])) {
-      wp_enqueue_script(
-        'kerigma-main',
-        $theme_uri . '/dist/' . $manifest['src/js/main.js']['file'],
-        [],
-        null,
-        true
-      );
-    }
+  if ($response !== false) {
+    $is_dev = true;
   }
-  // 🟢 DESARROLLO (Vite activo)
-  else {
 
+  /**
+   * =========================
+   *        DEV MODE
+   * =========================
+   */
+  if ($is_dev) {
+
+    // Cliente HMR de Vite (IMPORTANTE)
     wp_enqueue_script(
       'vite-client',
-      'http://localhost:5173/@vite/client',
+      $vite_dev_server . '/@vite/client',
       [],
       null,
       false
     );
 
+    // Tu entry principal
     wp_enqueue_script(
       'kerigma-main',
-      'http://localhost:5173/src/js/main.js',
+      $vite_dev_server . '/src/js/main.js',
       [],
       null,
       true
     );
 
-    // wp_enqueue_style(
-    //   'kerigma-style',
-    //   'http://localhost:5173/src/scss/style.scss',
-    //   [],
-    //   null
-    // );
-  }
-});
+    // 🔥 CLAVE: convertir scripts en ES Modules
+    add_filter('script_loader_tag', function ($tag, $handle) {
+      if (in_array($handle, ['vite-client', 'kerigma-main'])) {
+        return str_replace('<script ', '<script type="module" ', $tag);
+      }
+      return $tag;
+    }, 10, 2);
 
-add_filter('script_loader_tag', function ($tag, $handle) {
-  if (in_array($handle, ['vite-client', 'kerigma-main'])) {
-    return str_replace('<script ', '<script type="module" ', $tag);
+    return;
   }
-  return $tag;
-}, 10, 2);
+
+  /**
+   * =========================
+   *      PRODUCTION MODE
+   * =========================
+   */
+  if (!file_exists($manifest_path)) {
+    return;
+  }
+
+  $manifest = json_decode(file_get_contents($manifest_path), true);
+  $main_key = 'src/js/main.js';
+
+  if (!isset($manifest[$main_key])) {
+    return;
+  }
+
+  $main = $manifest[$main_key];
+
+  // JS producción
+  if (!empty($main['file'])) {
+    wp_enqueue_script(
+      'kerigma-main',
+      get_template_directory_uri() . '/dist/' . $main['file'],
+      [],
+      null,
+      true
+    );
+  }
+
+  // CSS producción
+  if (!empty($main['css'])) {
+    foreach ($main['css'] as $css) {
+      wp_enqueue_style(
+        'kerigma-style',
+        get_template_directory_uri() . '/dist/' . $css,
+        [],
+        null
+      );
+    }
+  }
+}
+
+add_action('wp_enqueue_scripts', 'kerigma_enqueue_vite_assets');
