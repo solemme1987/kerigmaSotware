@@ -3,7 +3,7 @@
 get_theme_component('page_builder');
 
 
-// Borrar esto despues de configurar el page builder 
+//  Borrar esto despues de configurar el page builder 
 // y dejar solo la linea 1 y la linea 3 descomentada
 
 // Home hero component

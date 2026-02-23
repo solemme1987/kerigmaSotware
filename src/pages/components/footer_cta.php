@@ -1,4 +1,4 @@
-<div class="c-footer-cta o-container  u-bg-primary">
+<section class="c-footer-cta o-container  u-bg-primary">
   <div class="o-row">
 
     <div class="c-footer-cta__content">
@@ -12,8 +12,8 @@
     </div>
 
     <div class="c-footer-cta__btn-group">
-      <a class="c-link c-link--orange " href="#">Hablemos de tu idea</a>
+      <a class="c-link c-link--orange " href="#">Hablemos de tu idea </a>
       <a class="c-link c-link--light " href="#">Ver servicios</a>
     </div>
   </div>
-</div>
+</section>

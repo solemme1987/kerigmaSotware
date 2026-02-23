@@ -2,10 +2,10 @@ import { defineConfig } from 'vite';
 import path from 'path';
 
 export default defineConfig({
-  root: '.', // El root es el theme kerigma
+  root: '.', // this is the root of kerigma theme, where index.php is located
   base: process.env.NODE_ENV === 'production'
     ? '/wp-content/themes/kerigma/dist/'
-    : '/', // MUY IMPORTANTE para dev
+    : '/', //Dev suport
 
   server: {
     origin: 'http://localhost:5173',
