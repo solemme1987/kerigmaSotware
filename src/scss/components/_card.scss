@@ -24,11 +24,11 @@
     box-shadow: 0 0.1rem 0.2rem 0 rgba(0, 0, 0, 0.05);
 
 
-    &>.c-card__text{
+    & > .c-card__text{
       margin-bottom: 2.4rem;
     }
 
-    &>.c-card__title{
+    & > .c-card__title{
       margin-bottom: 1.6rem;
       margin-top: 2.4rem;
     }
@@ -44,6 +44,32 @@
       font-size: 1.6rem;
       line-height: 2rem;
       margin-left: 0.4rem;
+    }
+
+    &.c-card__background-circle{
+      width: 16rem;
+      height: 16rem;
+    }
+
+    &.is-purple>.c-card__box-icon > span{
+      color: color(primary);
+    }
+    &.is-orange>.c-card__box-icon > span{
+      color: color(secondary);
+    }
+    &.is-blue>.c-card__box-icon > span{
+      color: color(blue-surface);
+    }
+
+    &:hover{
+      box-shadow: 0 2.5rem 5.0rem -1.2rem rgba(0, 0, 0, 0.25);
+      background-color: #F9FAFB;
+      transform: translateY(-3%);
+
+      &>.c-card__background-circle{
+        width: 16rem;
+        height: 16rem;
+      }
     }
    
     @media (min-width: 1024px) {
@@ -163,18 +189,10 @@
     opacity: 0.2;
   }
 
-  &--service:hover{
-    box-shadow: 0 2.5rem 5.0rem -1.2rem rgba(0, 0, 0, 0.25);
-    background-color: #F9FAFB;
-    transform: translateY(-3%);
-  
-    .c-card__background-circle{
-      width: 16rem;
-      height: 16rem;
-    }
-  }
-  
   // TODO: THIS TRASNSITION NEED TOBE REFACTOR WITH A @EACH */
+  &.is-purple > &__background-circle{
+    background-color: color(primary);
+  }
 
   &.is-purple:hover {
     .c-card__box-icon--lg {
@@ -185,6 +203,10 @@
     }
   }
 
+  &.is-orange > &__background-circle{
+    background-color: color(secondary);
+  }
+
   &.is-orange:hover {
     .c-card__box-icon--lg {
       background-color: color(secondary);
@@ -192,6 +214,10 @@
         color: color(surface-light);
       }
     }
+  }
+  
+  &.is-blue > &__background-circle{
+    background-color: color(blue-surface);
   }
   
   &.is-blue:hover {

@@ -16,7 +16,7 @@
 require 'inc/assemble.php';
 
 /** Custom Functions */
-// require 'inc/custom.php';
+require 'inc/custom.php';
 
 /** Enqueue scripts */
 // require 'inc/emEvents.php';

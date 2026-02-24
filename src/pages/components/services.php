@@ -1,126 +1,66 @@
+<?php
+
+$preheading    = get_sub_field('preheading');
+$title         = get_sub_field('title');
+$service_text  = get_sub_field('service_text');
+$cards         = get_sub_field('cards');
+
+?>
+
 <section class="c-services o-container">
   <div class="o-row">
+
+    <?php  /* HEADINDGS */ ?>
     <div class="c-services__content">
-      <span class="c-services__pre-heading">¿qué hacemos?</span>
-      <h2 class="c-services__heading">soluciones a medida para desafios globales</h2>
-      <p class="c-services__text">Aplicamos las últimas tecnologías y metodologías ágiles para convertir a nuestros clientes en líderes digitales.</p>
+      <span class="c-services__pre-heading"><?php echo $preheading; ?></span>
+      <h2 class="c-services__heading"><?php echo $title; ?></h2>
+      <p class="c-services__text"><?php echo $service_text; ?></p>
     </div>
 
+
+    <?php  /* CARDS GROUP*/ ?>
     <div class="c-services__card-group">
 
-      <article class="c-card c-card--service u-bg-background-light is-purple">
+      <?php
+      foreach ($cards as $index => $card):
+      ?>
+        <article class="c-card c-card--service u-bg-background-light <?php echo $card['color']; ?>">
 
-        <div class="c-card__background-circle u-bg-primary" aria-hidden="true"></div>
+          <div class="c-card__background-circle" aria-hidden="true"></div>
 
-        <div class="c-card__box-icon c-card__box-icon--lg">
-          <span class="material-icons-round u-color-primary">person_add</span>
-        </div>
+          <div class="c-card__box-icon c-card__box-icon--lg">
+            <span class="material-icons-round "><?php echo $card['icon']; ?></span>
+          </div>
 
-        <h2 class="c-card__title c-card__title--lg">
-          staff augmentation
-        </h2>
+          <h2 class="c-card__title c-card__title--lg">
+            <?php echo $card['card_title']; ?>
+          </h2>
 
-        <p class="c-card__text">
-          Potencia tu equipo interno con nuestros ingenieros altamente capacitados. Integramos talento senior que se adapta a tu cultura y procesos desde el primer día.
-        </p>
+          <p class="c-card__text">
+            <?php echo $card['card_text']; ?>
+          </p>
 
-        <ul class="c-card__list">
-          <li class="c-card__list-item u-color-text-secondary">
-            <span class="material-icons-round u-color-secondary c-card__list-icon">check_circle</span>
-            Selección rigurosa de talento
-          </li>
-          <li class="c-card__list-item u-color-text-secondary">
-            <span class="material-icons-round u-color-secondary c-card__list-icon">check_circle</span>
-            Integración inmediata
-          </li>
-          <li class="c-card__list-item u-color-text-secondary">
-            <span class="material-icons-round u-color-secondary c-card__list-icon">check_circle</span>
-            Gestión administrativa incluida
-          </li>
-        </ul>
+          <ul class="c-card__list">
+            <?php foreach ($card['service_list'] as $index => $list_item): ?>
+              <li class="c-card__list-item u-color-text-secondary">
+                <span class="material-icons-round c-card__list-icon <?php echo $card['color'] == 'is-orange' ? 'u-color-primary' : 'u-color-secondary'; ?>">check_circle</span>
+                <?php echo $list_item['text__service_list']; ?>
+              </li>
+            <?php endforeach; ?>
+          </ul>
 
-        <a class=" c-link c-link--no-bg " href="#">
-          Saber más
-          <span class="material-icons-round ml-1 text-sm">arrow_forward</span>
-        </a>
+          <a class="c-link c-link--no-bg" href="<?php echo esc_url($card['card_cta']['url']); ?>">
+            <?php echo esc_html($card['card_cta']['title']); ?>
+            <span class="material-icons-round ml-1 text-sm">arrow_forward</span>
+          </a>
 
-      </article>
-
-      <article class="c-card c-card--service u-bg-background-light is-orange">
-
-        <div class="c-card__background-circle u-bg-secondary" aria-hidden="true"></div>
-
-        <div class="c-card__box-icon c-card__box-icon--lg">
-          <span class="material-icons-round u-color-secondary">groups</span>
-        </div>
-
-        <h2 class="c-card__title c-card__title--lg">
-          Equipos Gestionados
-        </h2>
-
-        <p class="c-card__text">
-          Delega la responsabilidad técnica. Proveemos un equipo autónomo con Líder Técnico y PM, enfocado en cumplir tus objetivos mientras tú te centras en el negocio.
-        </p>
-
-        <ul class="c-card__list">
-          <li class="c-card__list-item u-color-text-secondary">
-            <span class="material-icons-round u-color-primary c-card__list-icon">check_circle</span>
-            Liderazgo técnico incluido
-          </li>
-          <li class="c-card__list-item u-color-text-secondary">
-            <span class="material-icons-round u-color-primary c-card__list-icon">check_circle</span>
-            Métricas de rendimiento
-          </li>
-          <li class="c-card__list-item u-color-text-secondary">
-            <span class="material-icons-round u-color-primary c-card__list-icon">check_circle</span>
-            Comunicación fluida
-          </li>
-        </ul>
-
-        <a class=" c-link c-link--no-bg" href="#">
-          Saber más
-          <span class="material-icons-round ml-1 text-sm">arrow_forward</span>
-        </a>
-
-      </article>
-
-      <article class="c-card c-card--service u-bg-background-light is-blue">
-
-        <div class="c-card__background-circle u-bg-blue-surface" aria-hidden="true"></div>
-
-        <div class="c-card__box-icon c-card__box-icon--lg">
-          <span class="material-icons-round u-color-blue-surface">rocket_launch</span>
-        </div>
-
-        <h2 class="c-card__title c-card__title--lg">
-          Proyectos Llave en Mano
-        </h2>
-
-        <p class="c-card__text">
-          Transformamos tu idea en un producto final. Desde el descubrimiento hasta el despliegue, nos encargamos del ciclo de vida completo del desarrollo de software.
-        </p>
-
-        <ul class="c-card__list">
-          <li class="c-card__list-item u-color-text-secondary">
-            <span class="material-icons-round u-color-secondary c-card__list-icon">check_circle</span>
-            Alcance y presupuesto definido
-          </li>
-          <li class="c-card__list-item u-color-text-secondary">
-            <span class="material-icons-round u-color-secondary c-card__list-icon">check_circle</span>
-            Metodologías Ágiles / Scrum
-          </li>
-          <li class="c-card__list-item u-color-text-secondary">
-            <span class="material-icons-round u-color-secondary c-card__list-icon">check_circle</span>
-            Garantía de calidad (QA)
-          </li>
-        </ul>
-
-        <a class="c-link c-link--no-bg" href="#">
-          Saber más
-          <span class="material-icons-round ml-1 text-sm">arrow_forward</span>
-        </a>
-
-      </article>
+        </article>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
+
+<?php
+
+
+?>
