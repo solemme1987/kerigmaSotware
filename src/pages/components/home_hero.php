@@ -32,7 +32,7 @@ $hh_cards       = get_sub_field('cards');
         ?>
           <a href="<?php echo esc_url($url); ?>" class="c-btn <?php echo $index === 0 ? 'c-btn--primary ' : 'c-btn--light'; ?>">
             <?php echo esc_html($title); ?>
-            <?php echo $index == 0 ? '<span class="material-icons-round c-btn__icon"> arrow_downward</span>' : '' ?>
+            <?php echo $index == 0 ? '<span class="material-icons-round c-btn__icon"> arrow_forward</span>' : '' ?>
           </a>
         <?php endforeach; ?>
       </div>
