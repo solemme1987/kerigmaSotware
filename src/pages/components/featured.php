@@ -1,3 +1,7 @@
+<?php
+
+?>
+
 <section class="c-featured o-container u-bg-background-light">
 
   <div class="o-row">
