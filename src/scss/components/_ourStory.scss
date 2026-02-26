@@ -1,0 +1,113 @@
+@use '../abstracts/globals' as *;
+
+.c-story{
+
+  &__content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6.4rem;
+    @media (min-width: 1024px) {
+      flex-direction: row;
+    }
+  }
+
+  &__box-heading {
+    position: relative;
+    width: 100%;
+    height: fit-content;
+    padding-bottom: 3.2rem;
+
+    &::after{
+      content: '';
+      position: absolute;
+      width: 8rem;
+      height: 0.4rem;
+
+      background: linear-gradient(
+        to right,
+        color(primary) 0%,       
+        color(primary) 10%,    
+        color(secondary) 100%       
+      );
+
+      bottom: 0;
+      left: 0;
+      border-radius: 1rem;
+    }
+    
+    @media (min-width: 1024px) {
+      max-width: 38.3rem;
+      position: sticky;
+      align-self: flex-start;
+      top: 14rem;
+    }
+  }
+
+  &__list {
+    width: 100%;
+    padding: 0.8rem 0 0.8rem 4.8rem;
+    border-left: 0.2rem solid color(text-dark);
+    // flex: 1;
+  }
+  
+  &__item {
+    margin-bottom: 4.8rem;
+
+    &:last-child{
+      margin-bottom: 0;
+    }
+  }
+
+  &__item-pre-heading{
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 2.8rem;
+    color: color(dark);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.07rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      width: 1.5rem;
+      height: 1.5rem;
+      outline: 0.4rem solid color(surface-light);
+      background-color: color(dark);
+      border-radius: 1rem;
+      transform: translateX(-5.6rem);
+    }
+
+    &.is-purple{
+      color: color(primary);
+      &::before{
+        background-color: color(primary);
+      }
+    }
+
+    &.is-orange{
+      color: color(secondary);
+      &::before{
+        background-color: color(secondary);
+      }
+    } 
+  }
+
+  &__item-heading{
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 2.8rem;
+    text-transform: capitalize;
+    margin-bottom: 1.2rem;
+  }
+
+  &__item-text{
+    line-height: 2.8rem
+  }
+
+
+}
