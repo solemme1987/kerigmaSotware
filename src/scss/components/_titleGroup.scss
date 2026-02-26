@@ -1,4 +1,6 @@
 @use '../abstracts/globals' as *;
+@use "../tools/breakpoints" as *;
+
 
 .c-title-g {
   display: flex;
@@ -39,13 +41,15 @@
     max-width: 76.8rem;
 
     &--md {
-      @media (min-width: 1024px) {
+
+      @include my-breakpoint(lg){
         font-size: 4.8rem;
-       }
+      }
     }
 
     &--lg{
-      @media (min-width: 1024px) {
+
+      @include my-breakpoint(lg){
         font-size: 6rem;
         line-height: 1;
       }
@@ -69,7 +73,7 @@
       border-top-right-radius: 8px ;
       z-index: -1;
 
-      @media (min-width: 1024px) { 
+      @include my-breakpoint(lg){
         transform: translateY(-1.1rem);
       }
     }
@@ -85,7 +89,8 @@
     }
 
     &--lg {
-      @media (min-width: 1024px) { 
+      
+      @include my-breakpoint(lg){
         font-size: 2rem;
       }
     }    

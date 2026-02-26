@@ -1,0 +1,40 @@
+
+@mixin my-breakpoint($size) {
+
+
+  @if $size == xs {
+    @media (min-width: 480px) {
+      @content;
+    }
+  }
+
+  @if $size == sm {
+    @media (min-width: 768px) {
+      @content;
+    }
+  }
+
+  @if $size == md {
+    @media (min-width: 992px) {
+      @content;
+    }
+  }
+
+  @if $size == lg {
+    @media (min-width: 1024px) {
+      @content;
+    }
+  }
+
+  @if $size == xl {
+    @media (min-width: 1440px) {
+      @content;
+    }
+  }
+
+  @if $size == xxl {
+    @media (min-width: 1600px) {
+      @content;
+    }
+  }
+}
