@@ -1,4 +1,7 @@
+@use '../abstracts/globals' as *;
+
 .o-container {
+  position: relative;
   width: 100%;
   padding: 9.6rem 0;
 
@@ -25,5 +28,8 @@
 
   &--styleguide{
     padding: 9rem 0 5rem 0;
+  }
+  &--no-spc{
+    padding: 0;
   }
 }

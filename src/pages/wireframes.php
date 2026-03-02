@@ -614,11 +614,10 @@
   </div>
 </section>
 
-<!-- TITLE GROUPS  END -->
+<!-- TITLE GROUPS  END HERE-->
 
 
 <!-- OUR STORY START HERE-->
-
 <section class="c-story o-container o-container--split-content-plus u-bg-background-light">
   <div class="o-row">
 
@@ -663,9 +662,39 @@
 
   </div>
 </section>
-
 <!-- OUR STORY END -->
 
+<!--  EXPERTISE COUNTER START HERE-->
+
+<section class="o-container o-container--no-spc u-bg-surface-light">
+  <div class="o-row">
+    <div class="c-counter">
+
+      <article class="c-counter__element">
+        <h2 class="c-counter__heading u-color-primary">10+</h2>
+        <p class="c-counter__text">Años de Experiencia</p>
+      </article>
+
+      <article class="c-counter__element">
+        <h2 class="c-counter__heading u-color-secondary">150+</h2>
+        <p class="c-counter__text">proyectos entregados</p>
+      </article>
+
+      <article class="c-counter__element">
+        <h2 class="c-counter__heading">50+</h2>
+        <p class="c-counter__text">expertos en staff</p>
+      </article>
+
+      <article class="c-counter__element">
+        <h2 class="c-counter__heading u-color-green-md">98%</h2>
+        <p class="c-counter__text">clientes recurrentes</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!--  EXPERTISE COUNTER END -->
 
 <!-- FOOTER CTA START HERE-->
 <section class="c-footer-cta o-container  u-bg-primary">
@@ -688,12 +717,3 @@
   </div>
 </section>
 <!-- FOOTER CTA END -->
-
-
-
-
-
-
-<!--  START HERE-->
-
-<!--  END -->
